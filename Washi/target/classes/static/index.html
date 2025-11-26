@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- CSP is set via HTTP header in CspFilter.java -->
+    <title>Washi - AI Voice Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="background">
+        <div class="grid-overlay"></div>
+        <div class="particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <div class="logo-glow"></div>
+                <h1 class="logo-text">WASHI</h1>
+                <div class="logo-subtitle">AI Voice Assistant</div>
+            </div>
+            <div class="status-indicator">
+                <div class="status-dot" id="statusDot"></div>
+                <span class="status-text" id="statusText">Standby</span>
+            </div>
+        </header>
+
+        <!-- Central Holographic Display -->
+        <div class="hologram-container">
+            <!-- Pulse Ring Animation -->
+            <div class="pulse-ring" id="pulseRing">
+                <div class="ring-inner"></div>
+                <div class="ring-outer"></div>
+            </div>
+
+            <!-- AI Avatar/Visualizer -->
+            <div class="avatar-container" id="avatarContainer">
+                <div class="avatar-core">
+                    <div class="core-glow"></div>
+                    <div class="core-pulse"></div>
+                </div>
+                <div class="avatar-rings">
+                    <div class="ring ring-1"></div>
+                    <div class="ring ring-2"></div>
+                    <div class="ring ring-3"></div>
+                </div>
+            </div>
+
+            <!-- Wake Word Hint -->
+            <div class="wake-hint" id="wakeHint">
+                <div class="hint-glow"></div>
+                <p>Say <span class="wake-phrase">"Washi O Washi"</span> to activate</p>
+            </div>
+        </div>
+
+        <!-- Conversation Display -->
+        <div class="conversation-panel" id="conversationPanel">
+            <!-- Greeting Message (shown after wake) -->
+            <div class="message greeting-message" id="greetingMessage">
+                <div class="message-glow"></div>
+                <div class="message-content">
+                    <div class="typing-indicator">
+                        <span></span><span></span><span></span>
+                    </div>
+                    <p id="greetingText"></p>
+                </div>
+            </div>
+
+            <!-- User Question Display -->
+            <div class="message user-message" id="userMessage" style="display: none;">
+                <div class="message-bubble user-bubble">
+                    <div class="bubble-glow user-glow"></div>
+                    <p id="userQuestion"></p>
+                    <div class="message-time"></div>
+                </div>
+            </div>
+
+            <!-- Assistant Response Display -->
+            <div class="message assistant-message" id="assistantMessage" style="display: none;">
+                <div class="message-bubble assistant-bubble">
+                    <div class="bubble-glow assistant-glow"></div>
+                    <div class="avatar-icon">🤖</div>
+                    <p id="assistantAnswer" class="typing-text"></p>
+                    <div class="message-time"></div>
+                </div>
+            </div>
+
+            <!-- Live Transcription -->
+            <div class="transcription-box" id="transcriptionBox" style="display: none;">
+                <div class="transcription-glow"></div>
+                <div class="transcription-label">Listening...</div>
+                <div class="transcription-text" id="transcriptionText"></div>
+            </div>
+        </div>
+
+        <!-- Control Panel -->
+        <div class="control-panel">
+            <!-- Microphone Button -->
+            <div class="mic-button-container">
+                <button class="mic-button" id="micButton" aria-label="Activate microphone" style="display: flex; visibility: visible; opacity: 1;">
+                    <div class="mic-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5">
+                            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                            <line x1="12" y1="19" x2="12" y2="23"></line>
+                            <line x1="8" y1="23" x2="16" y2="23"></line>
+                        </svg>
+                    </div>
+                    <div class="mic-glow"></div>
+                    <div class="mic-pulse" id="micPulse"></div>
+                </button>
+                <div class="mic-button-label" id="micButtonLabel">
+                    <span class="label-text">Click to Activate</span>
+                    <span class="label-subtitle">or say "Washi O Washi"</span>
+                </div>
+            </div>
+
+            <!-- Info Panel -->
+            <div class="info-panel">
+                <div class="info-item">
+                    <span class="info-label">Status</span>
+                    <span class="info-value" id="infoStatus">Ready</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Mode</span>
+                    <span class="info-value" id="infoMode">Wake Word</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-text">
+                AIML & Data Science Department | Christ University
+            </div>
+            <div class="footer-glow"></div>
+        </footer>
+    </div>
+
+    <!-- Audio Feedback (optional) -->
+    <audio id="activationSound" preload="auto">
+        <!-- Silent audio for activation feedback -->
+    </audio>
+
+    <script src="app.js"></script>
+</body>
+</html>
+

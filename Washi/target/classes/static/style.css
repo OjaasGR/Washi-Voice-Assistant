@@ -1,0 +1,1133 @@
+/* ============================================
+   FUTURISTIC VOICE ASSISTANT UI - STYLE.CSS
+   ============================================ */
+
+:root {
+    /* Cyberpunk Color Palette */
+    --primary-cyan: #00f0ff;
+    --primary-blue: #0066ff;
+    --primary-purple: #8b5cf6;
+    --accent-pink: #ff00ff;
+    --accent-orange: #ff6b00;
+    --dark-bg: #0a0e27;
+    --darker-bg: #050811;
+    --glass-bg: rgba(15, 23, 42, 0.6);
+    --glass-border: rgba(0, 240, 255, 0.2);
+    --text-primary: #ffffff;
+    --text-secondary: #a0aec0;
+    --glow-intensity: 0 0 20px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--darker-bg);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    overflow-y: auto;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* ============================================
+   ANIMATED BACKGROUND
+   ============================================ */
+
+.background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #0a0e27 100%);
+    overflow: hidden;
+}
+
+.grid-overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: gridMove 20s linear infinite;
+}
+
+@keyframes gridMove {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(50px, 50px); }
+}
+
+.particles {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: var(--primary-cyan);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--primary-cyan);
+    animation: float 15s infinite ease-in-out;
+}
+
+.particle:nth-child(1) {
+    left: 10%;
+    animation-delay: 0s;
+    animation-duration: 12s;
+}
+
+.particle:nth-child(2) {
+    left: 30%;
+    animation-delay: 2s;
+    animation-duration: 15s;
+}
+
+.particle:nth-child(3) {
+    left: 50%;
+    animation-delay: 4s;
+    animation-duration: 18s;
+}
+
+.particle:nth-child(4) {
+    left: 70%;
+    animation-delay: 6s;
+    animation-duration: 14s;
+}
+
+.particle:nth-child(5) {
+    left: 90%;
+    animation-delay: 8s;
+    animation-duration: 16s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(100vh) translateX(0);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    0%, 100% {
+        transform: translateY(-100px) translateX(20px);
+        opacity: 0;
+    }
+}
+
+/* ============================================
+   MAIN CONTAINER
+   ============================================ */
+
+.container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* ============================================
+   HEADER
+   ============================================ */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding: 1.5rem 2rem;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.logo {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.logo-glow {
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    width: calc(100% + 20px);
+    height: calc(100% + 20px);
+    background: radial-gradient(circle, var(--primary-cyan) 0%, transparent 70%);
+    opacity: 0.3;
+    filter: blur(20px);
+    animation: logoGlow 3s ease-in-out infinite;
+}
+
+@keyframes logoGlow {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.05); }
+}
+
+.logo-text {
+    font-family: 'Orbitron', monospace;
+    font-size: 2.5rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--primary-cyan) 0%, var(--primary-purple) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 0 30px rgba(0, 240, 255, 0.5);
+    letter-spacing: 0.2em;
+}
+
+.logo-subtitle {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-top: 0.25rem;
+    letter-spacing: 0.1em;
+}
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1.5rem;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 50px;
+    border: 1px solid var(--glass-border);
+}
+
+.status-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--primary-cyan);
+    box-shadow: 0 0 10px var(--primary-cyan);
+    animation: statusPulse 2s ease-in-out infinite;
+}
+
+.status-dot.active {
+    background: #00ff00;
+    box-shadow: 0 0 15px #00ff00;
+    animation: statusPulseActive 1s ease-in-out infinite;
+}
+
+.status-dot.listening {
+    background: var(--accent-orange);
+    box-shadow: 0 0 15px var(--accent-orange);
+    animation: statusPulseActive 0.8s ease-in-out infinite;
+}
+
+.status-dot.speaking {
+    background: var(--primary-purple);
+    box-shadow: 0 0 15px var(--primary-purple);
+    animation: statusPulseActive 0.6s ease-in-out infinite;
+}
+
+@keyframes statusPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+@keyframes statusPulseActive {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(1.2); }
+}
+
+.status-text {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    letter-spacing: 0.05em;
+}
+
+/* ============================================
+   HOLOGRAM CONTAINER
+   ============================================ */
+
+.hologram-container {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+    margin: 2rem 0;
+}
+
+/* Pulse Ring */
+.pulse-ring {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.pulse-ring.active {
+    opacity: 1;
+}
+
+.ring-inner {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    border: 2px solid var(--primary-cyan);
+    border-radius: 50%;
+    box-shadow: 0 0 30px var(--primary-cyan);
+    animation: ringPulse 2s ease-in-out infinite;
+}
+
+.ring-outer {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border: 2px solid var(--primary-purple);
+    border-radius: 50%;
+    box-shadow: 0 0 40px var(--primary-purple);
+    animation: ringPulse 2s ease-in-out infinite 0.5s;
+}
+
+@keyframes ringPulse {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1.3);
+        opacity: 0;
+    }
+}
+
+/* Avatar Container */
+.avatar-container {
+    position: relative;
+    width: 250px;
+    height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+}
+
+.avatar-core {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--primary-cyan) 0%, var(--primary-purple) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 50px rgba(0, 240, 255, 0.6);
+    animation: coreBreath 3s ease-in-out infinite;
+}
+
+.avatar-core.active {
+    animation: coreActive 1s ease-in-out infinite;
+    box-shadow: 0 0 80px rgba(0, 240, 255, 1);
+}
+
+.avatar-core.listening {
+    animation: coreListening 0.8s ease-in-out infinite;
+    box-shadow: 0 0 80px rgba(255, 107, 0, 0.8);
+}
+
+.avatar-core.speaking {
+    animation: coreSpeaking 0.6s ease-in-out infinite;
+    box-shadow: 0 0 80px rgba(139, 92, 246, 0.8);
+}
+
+@keyframes coreBreath {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+    50% {
+        transform: scale(1.05);
+        opacity: 1;
+    }
+}
+
+@keyframes coreActive {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+@keyframes coreListening {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+@keyframes coreSpeaking {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+.core-glow {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+    animation: glowPulse 2s ease-in-out infinite;
+}
+
+.core-pulse {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 2px solid var(--primary-cyan);
+    animation: pulseExpand 2s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+@keyframes pulseExpand {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1.5);
+        opacity: 0;
+    }
+}
+
+.avatar-rings {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.ring {
+    position: absolute;
+    border: 1px solid var(--primary-cyan);
+    border-radius: 50%;
+    opacity: 0.3;
+    animation: ringRotate 10s linear infinite;
+}
+
+.ring-1 {
+    width: 180px;
+    height: 180px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation-duration: 15s;
+}
+
+.ring-2 {
+    width: 220px;
+    height: 220px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation-duration: 20s;
+    animation-direction: reverse;
+}
+
+.ring-3 {
+    width: 250px;
+    height: 250px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation-duration: 25s;
+}
+
+@keyframes ringRotate {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Wake Hint */
+.wake-hint {
+    position: absolute;
+    bottom: 50px;
+    text-align: center;
+    padding: 1.5rem 2.5rem;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 15px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    transition: opacity 0.3s;
+}
+
+.wake-hint.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.hint-glow {
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, var(--primary-cyan), var(--primary-purple));
+    border-radius: 15px;
+    opacity: 0.3;
+    filter: blur(10px);
+    z-index: -1;
+    animation: hintGlow 2s ease-in-out infinite;
+}
+
+@keyframes hintGlow {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.6; }
+}
+
+.wake-hint p {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+.wake-phrase {
+    color: var(--primary-cyan);
+    font-weight: 600;
+    text-shadow: 0 0 10px var(--primary-cyan);
+    animation: phrasePulse 2s ease-in-out infinite;
+}
+
+@keyframes phrasePulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+/* ============================================
+   CONVERSATION PANEL
+   ============================================ */
+
+.conversation-panel {
+    width: 100%;
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    min-height: 200px;
+    max-height: 400px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+}
+
+.conversation-panel::-webkit-scrollbar {
+    width: 8px;
+}
+
+.conversation-panel::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+}
+
+.conversation-panel::-webkit-scrollbar-thumb {
+    background: var(--primary-cyan);
+    border-radius: 10px;
+    box-shadow: 0 0 10px var(--primary-cyan);
+}
+
+/* Messages */
+.message {
+    margin-bottom: 1.5rem;
+    animation: messageSlideIn 0.5s ease-out;
+}
+
+@keyframes messageSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.greeting-message {
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+}
+
+.message-glow {
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    right: -10px;
+    bottom: -10px;
+    background: radial-gradient(circle, var(--primary-cyan) 0%, transparent 70%);
+    opacity: 0.2;
+    filter: blur(20px);
+    border-radius: 15px;
+    animation: messageGlow 2s ease-in-out infinite;
+}
+
+@keyframes messageGlow {
+    0%, 100% { opacity: 0.2; }
+    50% { opacity: 0.4; }
+}
+
+.message-content p {
+    font-size: 1.2rem;
+    color: var(--text-primary);
+    line-height: 1.6;
+    margin: 0;
+}
+
+.typing-indicator {
+    display: inline-flex;
+    gap: 5px;
+    margin-right: 10px;
+}
+
+.typing-indicator span {
+    width: 8px;
+    height: 8px;
+    background: var(--primary-cyan);
+    border-radius: 50%;
+    animation: typing 1.4s ease-in-out infinite;
+}
+
+.typing-indicator span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.typing-indicator span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes typing {
+    0%, 60%, 100% {
+        transform: translateY(0);
+        opacity: 0.7;
+    }
+    30% {
+        transform: translateY(-10px);
+        opacity: 1;
+    }
+}
+
+/* Message Bubbles */
+.message-bubble {
+    position: relative;
+    padding: 1.25rem 1.5rem;
+    border-radius: 20px;
+    max-width: 80%;
+    animation: bubbleAppear 0.4s ease-out;
+}
+
+@keyframes bubbleAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.user-bubble {
+    background: linear-gradient(135deg, rgba(0, 240, 255, 0.2) 0%, rgba(139, 92, 246, 0.2) 100%);
+    border: 1px solid var(--primary-cyan);
+    margin-left: auto;
+    text-align: right;
+}
+
+.user-glow {
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(135deg, var(--primary-cyan), var(--primary-purple));
+    border-radius: 20px;
+    opacity: 0.3;
+    filter: blur(8px);
+    z-index: -1;
+    animation: bubbleGlow 2s ease-in-out infinite;
+}
+
+.assistant-bubble {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.2) 0%, rgba(0, 240, 255, 0.2) 100%);
+    border: 1px solid var(--primary-purple);
+    margin-right: auto;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.assistant-glow {
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(135deg, var(--primary-purple), var(--primary-cyan));
+    border-radius: 20px;
+    opacity: 0.3;
+    filter: blur(8px);
+    z-index: -1;
+    animation: bubbleGlow 2s ease-in-out infinite;
+}
+
+@keyframes bubbleGlow {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.5; }
+}
+
+.avatar-icon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.message-bubble p {
+    margin: 0;
+    color: var(--text-primary);
+    line-height: 1.6;
+    flex: 1;
+}
+
+.typing-text {
+    display: inline-block;
+}
+
+.typing-text::after {
+    content: '▊';
+    animation: cursorBlink 1s infinite;
+    color: var(--primary-cyan);
+    margin-left: 2px;
+}
+
+@keyframes cursorBlink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+
+.message-time {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    margin-top: 0.5rem;
+    opacity: 0.7;
+}
+
+/* Transcription Box */
+.transcription-box {
+    position: relative;
+    padding: 1.5rem;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--primary-cyan);
+    border-radius: 15px;
+    margin-top: 1rem;
+    animation: transcriptionAppear 0.3s ease-out;
+}
+
+@keyframes transcriptionAppear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.transcription-glow {
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: var(--primary-cyan);
+    border-radius: 15px;
+    opacity: 0.2;
+    filter: blur(10px);
+    z-index: -1;
+    animation: transcriptionGlow 1.5s ease-in-out infinite;
+}
+
+@keyframes transcriptionGlow {
+    0%, 100% { opacity: 0.2; }
+    50% { opacity: 0.4; }
+}
+
+.transcription-label {
+    font-size: 0.85rem;
+    color: var(--primary-cyan);
+    margin-bottom: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+}
+
+.transcription-text {
+    font-size: 1.1rem;
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 1.5em;
+}
+
+/* ============================================
+   CONTROL PANEL
+   ============================================ */
+
+.control-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    margin-top: 2rem;
+    position: relative;
+    z-index: 50;
+    visibility: visible;
+    opacity: 1;
+    width: 100%;
+}
+
+/* Microphone Button Container */
+.mic-button-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    position: relative;
+    z-index: 100;
+    visibility: visible;
+    opacity: 1;
+}
+
+.mic-button-label {
+    text-align: center;
+    padding: 0.75rem 1.5rem;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 15px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s;
+}
+
+.mic-button-label:hover {
+    border-color: var(--primary-cyan);
+    box-shadow: 0 4px 20px rgba(0, 240, 255, 0.3);
+}
+
+.label-text {
+    display: block;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--primary-cyan);
+    text-shadow: 0 0 10px var(--primary-cyan);
+    margin-bottom: 0.25rem;
+}
+
+.label-subtitle {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    font-weight: 400;
+}
+
+/* Microphone Button */
+.mic-button {
+    position: relative !important;
+    width: 120px !important;
+    height: 120px !important;
+    border-radius: 50% !important;
+    background: linear-gradient(135deg, var(--primary-cyan) 0%, var(--primary-purple) 100%) !important;
+    border: 3px solid rgba(255, 255, 255, 0.5) !important;
+    cursor: pointer !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: 
+        0 0 30px rgba(0, 240, 255, 0.5),
+        0 0 60px rgba(0, 240, 255, 0.3),
+        inset 0 0 20px rgba(255, 255, 255, 0.1) !important;
+    transition: all 0.3s;
+    z-index: 100 !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    margin: 0 auto;
+}
+
+.mic-button:hover {
+    transform: scale(1.1);
+    box-shadow: 
+        0 0 50px rgba(0, 240, 255, 0.8),
+        0 0 80px rgba(0, 240, 255, 0.5),
+        inset 0 0 30px rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.6);
+}
+
+.mic-button:active {
+    transform: scale(0.95);
+}
+
+.mic-button:focus {
+    outline: 2px solid var(--primary-cyan);
+    outline-offset: 4px;
+}
+
+.mic-button.active {
+    background: linear-gradient(135deg, var(--accent-orange) 0%, var(--accent-pink) 100%);
+    box-shadow: 0 0 50px rgba(255, 107, 0, 0.8);
+    animation: micActive 1s ease-in-out infinite;
+}
+
+.mic-button.listening {
+    background: linear-gradient(135deg, var(--accent-orange) 0%, #ff4444 100%);
+    box-shadow: 0 0 60px rgba(255, 107, 0, 1);
+    animation: micListening 0.8s ease-in-out infinite;
+}
+
+@keyframes micActive {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@keyframes micListening {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 60px rgba(255, 107, 0, 1); }
+    50% { transform: scale(1.1); box-shadow: 0 0 80px rgba(255, 107, 0, 1.2); }
+}
+
+.mic-icon {
+    width: 50px;
+    height: 50px;
+    color: white;
+    z-index: 101;
+    position: relative;
+}
+
+.mic-icon svg {
+    width: 100%;
+    height: 100%;
+    stroke: white;
+    stroke-width: 2.5;
+    fill: none;
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.8));
+}
+
+.mic-glow {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+    animation: micGlow 2s ease-in-out infinite;
+}
+
+@keyframes micGlow {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+.mic-pulse {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 2px solid var(--primary-cyan);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.mic-button.active .mic-pulse,
+.mic-button.listening .mic-pulse {
+    opacity: 1;
+    animation: micPulseExpand 1.5s ease-in-out infinite;
+}
+
+@keyframes micPulseExpand {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* Info Panel */
+.info-panel {
+    display: flex;
+    gap: 2rem;
+    padding: 1rem 2rem;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 15px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    text-align: center;
+}
+
+.info-label {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.info-value {
+    font-size: 1rem;
+    color: var(--primary-cyan);
+    font-weight: 600;
+    text-shadow: 0 0 10px var(--primary-cyan);
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+
+.footer {
+    position: relative;
+    text-align: center;
+    padding: 1.5rem;
+    margin-top: 2rem;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 15px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.footer-glow {
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, var(--primary-cyan), var(--primary-purple));
+    border-radius: 15px;
+    opacity: 0.2;
+    filter: blur(10px);
+    z-index: -1;
+}
+
+.footer-text {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    letter-spacing: 0.05em;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 768px) {
+    .container {
+        padding: 1rem;
+    }
+
+    .logo-text {
+        font-size: 1.8rem;
+    }
+
+    .avatar-container {
+        width: 200px;
+        height: 200px;
+    }
+
+    .avatar-core {
+        width: 100px;
+        height: 100px;
+    }
+
+    .conversation-panel {
+        padding: 1.5rem;
+        max-height: 300px;
+    }
+
+    .mic-button {
+        width: 80px;
+        height: 80px;
+    }
+
+    .mic-icon {
+        width: 30px;
+        height: 30px;
+    }
+}
+
+/* ============================================
+   UTILITY ANIMATIONS
+   ============================================ */
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease-out;
+}
+
+.slide-up {
+    animation: slideUp 0.5s ease-out;
+}
+

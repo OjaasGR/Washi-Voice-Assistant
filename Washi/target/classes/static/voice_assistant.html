@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Washi - AIML & DS Voice Assistant</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .status {
+            text-align: center;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .status.listening {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .status.ready {
+            background: #fff3e0;
+            color: #e65100;
+        }
+
+        .status.speaking {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+
+        .status.error {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        .mic-button {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-size: 3em;
+            cursor: pointer;
+            display: block;
+            margin: 30px auto;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s;
+        }
+
+        .mic-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
+        }
+
+        .mic-button:active {
+            transform: scale(0.95);
+        }
+
+        .mic-button.listening {
+            background: linear-gradient(135deg, #f44336 0%, #d32f2f 100%);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .log-container {
+            background: #f5f5f5;
+            border-radius: 10px;
+            padding: 20px;
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 20px;
+        }
+
+        .log-entry {
+            margin-bottom: 15px;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 0.9em;
+        }
+
+        .log-entry.user {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+        }
+
+        .log-entry.assistant {
+            background: #f3e5f5;
+            border-left: 4px solid #9c27b0;
+        }
+
+        .log-entry.system {
+            background: #fff9c4;
+            border-left: 4px solid #fbc02d;
+            font-style: italic;
+        }
+
+        .wake-word-hint {
+            text-align: center;
+            color: #666;
+            margin-top: 20px;
+            font-size: 0.9em;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎤 Washi</h1>
+        <p class="subtitle">AIML & Data Science Department Voice Assistant</p>
+        
+        <div id="status" class="status ready">Ready - Say "Washi O Washi" to start</div>
+        
+        <button id="micButton" class="mic-button" onclick="toggleListening()">🎙️</button>
+        
+        <div class="wake-word-hint">
+            💡 Say <strong>"Washi O Washi"</strong> to activate the assistant
+        </div>
+        
+        <div class="log-container">
+            <div id="log"></div>
+        </div>
+    </div>
+
+    <script>
+        // State management
+        let isListening = false;
+        let isAwake = false;
+        let recognition = null;
+        let wakeWordRecognition = null;
+        let currentConversation = null;
+
+        // Initialize speech recognition
+        function initSpeechRecognition() {
+            if (!('SpeechRecognition' in window) && !('webkitSpeechRecognition' in window)) {
+                updateStatus('error', 'Speech recognition not supported in this browser');
+                return false;
+            }
+
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            
+            // Wake word recognition (continuous)
+            wakeWordRecognition = new SpeechRecognition();
+            wakeWordRecognition.continuous = true;
+            wakeWordRecognition.interimResults = false;
+            wakeWordRecognition.lang = 'en-US';
+
+            wakeWordRecognition.onresult = (event) => {
+                const transcript = event.results[event.results.length - 1][0].transcript.trim().toLowerCase();
+                
+                // Check for wake word
+                if (transcript.includes('washi o washi') || transcript.includes('washi oh washi')) {
+                    handleWakeWord();
+                }
+            };
+
+            wakeWordRecognition.onerror = (event) => {
+                if (event.error !== 'no-speech') {
+                    console.error('Wake word recognition error:', event.error);
+                }
+            };
+
+            // Main question recognition
+            recognition = new SpeechRecognition();
+            recognition.continuous = false;
+            recognition.interimResults = false;
+            recognition.lang = 'en-US';
+
+            recognition.onresult = async (event) => {
+                const question = event.results[0][0].transcript.trim();
+                log('user', 'You: ' + question);
+                
+                if (question.toLowerCase().includes('washi o washi') || question.toLowerCase().includes('washi oh washi')) {
+                    handleWakeWord();
+                    return;
+                }
+
+                await processQuestion(question);
+            };
+
+            recognition.onerror = (event) => {
+                console.error('Recognition error:', event.error);
+                if (event.error === 'no-speech') {
+                    if (isAwake) {
+                        updateStatus('ready', 'No speech detected. Say "Washi O Washi" to restart.');
+                        isAwake = false;
+                        startWakeWordDetection();
+                    }
+                } else {
+                    updateStatus('error', 'Error: ' + event.error);
+                }
+            };
+
+            recognition.onend = () => {
+                if (isAwake) {
+                    // If we're in conversation mode and recognition ended, restart wake word detection
+                    isAwake = false;
+                    updateStatus('ready', 'Conversation ended. Say "Washi O Washi" to start again.');
+                    startWakeWordDetection();
+                }
+            };
+
+            return true;
+        }
+
+        // Handle wake word detection
+        async function handleWakeWord() {
+            if (isAwake) return; // Already awake
+            
+            isAwake = true;
+            stopWakeWordDetection();
+            
+            log('system', '🔔 Wake word detected!');
+            updateStatus('listening', 'Awake! Listening for your question...');
+
+            // Get greeting from backend
+            try {
+                const response = await fetch('/api/wake', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+                const data = await response.json();
+                
+                await speak(data.greeting);
+                log('assistant', 'Washi: ' + data.greeting);
+                
+                // Start listening for question
+                setTimeout(() => {
+                    if (isAwake) {
+                        updateStatus('listening', 'Listening...');
+                        recognition.start();
+                    }
+                }, 1000);
+            } catch (error) {
+                console.error('Error waking up:', error);
+                const greeting = "Hello! What would you like to know about the AI, ML & Data Science Department?";
+                await speak(greeting);
+                log('assistant', 'Washi: ' + greeting);
+                setTimeout(() => {
+                    if (isAwake) {
+                        updateStatus('listening', 'Listening...');
+                        recognition.start();
+                    }
+                }, 1000);
+            }
+        }
+
+        // Process user question
+        async function processQuestion(question) {
+            if (!isAwake) return;
+
+            updateStatus('listening', 'Processing your question...');
+
+            try {
+                const response = await fetch('/api/ask', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ question: question })
+                });
+
+                if (!response.ok) {
+                    throw new Error('API request failed');
+                }
+
+                const data = await response.json();
+                const answer = data.answer || "I'm sorry, I couldn't process that question.";
+
+                log('assistant', 'Washi: ' + answer);
+                updateStatus('speaking', 'Speaking...');
+                
+                await speak(answer);
+                
+                // After speaking, check if user wants to continue
+                updateStatus('ready', 'Conversation ended. Say "Washi O Washi" to start again.');
+                isAwake = false;
+                startWakeWordDetection();
+
+            } catch (error) {
+                console.error('Error processing question:', error);
+                const errorMsg = "I'm sorry, I encountered an error. Please try again.";
+                log('assistant', 'Washi: ' + errorMsg);
+                await speak(errorMsg);
+                updateStatus('error', 'Error occurred. Say "Washi O Washi" to restart.');
+                isAwake = false;
+                startWakeWordDetection();
+            }
+        }
+
+        // Text-to-speech
+        function speak(text) {
+            return new Promise((resolve) => {
+                if ('speechSynthesis' in window) {
+                    const utterance = new SpeechSynthesisUtterance(text);
+                    utterance.lang = 'en-US';
+                    utterance.rate = 1.0;
+                    utterance.pitch = 1.0;
+                    utterance.volume = 1.0;
+
+                    utterance.onend = () => {
+                        resolve();
+                    };
+
+                    utterance.onerror = (event) => {
+                        console.error('Speech synthesis error:', event);
+                        resolve();
+                    };
+
+                    speechSynthesis.speak(utterance);
+                } else {
+                    resolve();
+                }
+            });
+        }
+
+        // Wake word detection control
+        function startWakeWordDetection() {
+            if (wakeWordRecognition && !isListening) {
+                try {
+                    wakeWordRecognition.start();
+                    isListening = true;
+                } catch (e) {
+                    console.error('Error starting wake word detection:', e);
+                }
+            }
+        }
+
+        function stopWakeWordDetection() {
+            if (wakeWordRecognition && isListening) {
+                try {
+                    wakeWordRecognition.stop();
+                    isListening = false;
+                } catch (e) {
+                    console.error('Error stopping wake word detection:', e);
+                }
+            }
+        }
+
+        // Manual toggle button
+        function toggleListening() {
+            if (!isAwake) {
+                handleWakeWord();
+            } else {
+                if (recognition) {
+                    recognition.stop();
+                }
+                isAwake = false;
+                updateStatus('ready', 'Stopped. Say "Washi O Washi" to start again.');
+                startWakeWordDetection();
+            }
+        }
+
+        // Update status display
+        function updateStatus(type, message) {
+            const statusEl = document.getElementById('status');
+            statusEl.className = 'status ' + type;
+            statusEl.textContent = message;
+        }
+
+        // Logging
+        function log(type, message) {
+            const logEl = document.getElementById('log');
+            const entry = document.createElement('div');
+            entry.className = 'log-entry ' + type;
+            entry.textContent = message;
+            logEl.appendChild(entry);
+            logEl.scrollTop = logEl.scrollHeight;
+        }
+
+        // Initialize on page load
+        window.addEventListener('load', () => {
+            if (initSpeechRecognition()) {
+                updateStatus('ready', 'Ready - Say "Washi O Washi" to start');
+                startWakeWordDetection();
+            } else {
+                updateStatus('error', 'Speech recognition not available');
+            }
+        });
+
+        // Cleanup on page unload
+        window.addEventListener('beforeunload', () => {
+            stopWakeWordDetection();
+            if (recognition) {
+                recognition.stop();
+            }
+            if (speechSynthesis) {
+                speechSynthesis.cancel();
+            }
+        });
+    </script>
+</body>
+</html>

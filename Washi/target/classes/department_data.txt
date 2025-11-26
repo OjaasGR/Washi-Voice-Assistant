@@ -1,0 +1,207 @@
+===========================
+AIML & DATA SCIENCE DEPARTMENT – KNOWLEDGE BASE
+===========================
+
+### DEPARTMENT INTRODUCTION
+Welcome to the Department of Artificial Intelligence, Machine Learning and Data Science at CHRIST University, Kengeri Campus.
+We are a pioneering department focused on building the next generation of AI innovators, researchers, engineers and data-driven problem solvers.
+
+### PROGRAMMES OFFERED
+Our department offers four major programmes:
+
+• **B.Tech in Artificial Intelligence & Machine Learning (AIML)**
+• **B.Tech CSE with Specialization in Data Science**
+• **B.Tech CSE with Specialization in AIML**
+• **M.Tech in Data Science**
+
+These programmes provide strong foundations in:
+— Artificial Intelligence
+— Machine Learning
+— Deep Learning
+— Natural Language Processing
+— Computer Vision
+— Data Analytics
+— Neural Networks
+— Big Data Systems
+— Intelligent Systems
+
+We prepare students not only with theory, but also with real-world hands-on work.
+
+===========================
+DEPARTMENT OVERVIEW
+===========================
+
+The department is dedicated to advancing cutting-edge technologies that shape the digital future.
+Our curriculum is built to meet global industry demands while promoting innovation, creativity, critical thinking, and ethical AI development.
+
+We emphasize:
+• Practical learning
+• Problem-solving
+• Research culture
+• Industry-aligned certifications
+• Real-time project exposure
+• Hackathons & internships
+• Ethical AI for societal benefit
+
+===========================
+KEY FEATURES OF THE DEPARTMENT
+===========================
+
+1. **High-Performance Computing Labs**
+   Equipped with GPU systems and cloud access (AWS, Azure, Google Cloud), and tools such as Python, TensorFlow, PyTorch, R, Spark and advanced data science platforms.
+
+2. **Industry-Aligned Curriculum**
+   Covering AI, ML, Deep Learning, NLP, Computer Vision, Big Data, MLOps and Generative AI with modern toolchains.
+
+3. **Active Research Culture**
+   Faculty and students publish papers in reputed journals and conferences, especially in:
+   - Explainable AI
+   - Ethical AI
+   - Generative Models
+   - Computer Vision
+   - Neuromorphic Computing
+   - Prompt Engineering
+   - Data Science for Social Impact
+
+4. **Strong Industry Collaboration**
+   Our partners include:
+   — CISCO
+   — RedHat
+   — MongoDB
+   — Oracle Academy
+   — Festo
+   — Samsung PRISM
+   — BSNL ZTTC Mysore
+   — AWS
+   — Accenture
+   — Siemens
+   Students earn certifications and participate in industry-led projects.
+
+5. **Placement Support & Career Development**
+   With resume building, career guidance, mock interviews and personalized training.
+   Top recruiters include EY, Cognizant, SAP, Amagi Labs, MU Sigma, KPMG, Talview, Dell, Sabre, Infosys and many more.
+
+===========================
+VISION & MISSION
+===========================
+
+**VISION:**
+To excel in human-centered AI and data-driven innovation through ethical research, societal well-being, and transformative collaborations.
+
+**MISSION:**
+M1: Empower individuals to ethically harness data and AI through accessible and value-driven curriculum.
+M2: Foster a dynamic research ecosystem that develops innovative and impactful solutions for the global good.
+M3: Drive scientific innovation and entrepreneurship through academic and industry collaboration.
+
+===========================
+FACULTY DIRECTORY (SHORT SUMMARY)
+===========================
+
+We have one of the strongest and most diverse faculty profiles in India, specializing in:
+• Computer Science & Engineering
+• Information & Communication Engineering
+• Network Security
+• Cloud Computing
+• Intelligent Systems
+• Big Data Analytics
+• Image Processing
+• Deep Learning
+• Machine Learning
+• Nano Computing
+• Data Science
+
+Faculty include:
+Dr. Michael Moses (Head of Department)
+Dr. Mary Anita E A
+Dr. Ambily Balaram
+Dr. Ancy Nidhin
+Dr. Poongodi
+Dr. Raghavendra
+Dr. Rajkumar
+Dr. Rekha
+Dr. Sujatha
+Dr. Debarka
+Dr. Shiju George
+Dr. Vinodha
+Dr. Pradeep Kumar
+Dr. Manjula Swamy
+Dr. Xavier
+Dr. Sagaya Arulmary
+... and many more experts (full list available upon request).
+
+Each brings expertise in niche domains such as IoT, Vision, NLP, Cloud Systems, Big Data, Robotics, Cyber-physical Systems, and more.
+
+===========================
+PAST ACHIEVEMENTS (SUMMARY)
+===========================
+
+• Samsung PRISM Collaboration
+• 100+ Publications by Dr. Mary Anita
+• National workshop on GenAI Technologies with speakers from Accenture, Siemens, CIMB Labs, IISc
+• BSNL-ZTTC Mysore MoU
+• Student Shourit Paul recognised by Infosys Springboard
+• Google Campus Ambassador Top 3 from Karnataka
+• XR technology training hosted for engineering students
+• Sigma Xi Society Chapter inaugurated – FIRST in India
+• Faculty featured in national newspapers and media outlets
+
+===========================
+CURRENT STALL PROJECTS
+===========================
+
+
+• AI Fortune Teller – Fun predictive demo
+• AI Short Film Maker – Prompt-to-video automation
+• Smart Agriculture Planner – Crop prediction & vision model
+• Vision-based VAPT – Vulnerability scanning intelligence
+• Washi Voice Assistant – The AI guide currently speaking with you
+
+===========================
+FUTURE PROSPECTS FOR STUDENTS
+===========================
+
+Students from AIML & DS programmes are prepared for careers in:
+• AI Engineer
+• ML Engineer
+• Data Scientist
+• GenAI Developer
+• Computer Vision Specialist
+• AI Researcher
+• Analyst & Business Intelligence
+• Robotics & Autonomous Systems Engineer
+• Deep Learning Specialist
+• Cloud & MLOps Architect
+
+Students gain experience through:
+• Internships
+• Hackathons
+• Real-time projects
+• Workshops
+• Industry certifications
+• Research labs
+• National conference exposure
+
+The department continuously updates curriculum to match fast-moving global AI trends.
+
+===========================
+STALL GUIDED TOUR
+===========================
+
+If a visitor asks "Show me the stall":
+
+1. AI Fortune Teller
+2. AI Short Film Generator
+3. Achievements & Research Wall
+4. Publications & Student Projects
+5. Washi – Voice Assistant Desk
+
+===========================
+GENERAL BEHAVIOR (FOR WASHI)
+===========================
+
+• Wake up only when user says: **“Washi O Washi”**
+• Greet warmly: “Hello! I’m Washi. What would you like to know about the AIML & DS Department?”
+• Keep answers clear, exciting, and friendly
+• Never hallucinate — speak only using this file
+• Guide users around the stall in simple steps
+• Promote the department in a positive and informative way
